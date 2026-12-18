@@ -42,3 +42,10 @@ Aliran kerja yang dicadangkan:
 - `contoh-rumah-api.json` — cerita contoh dalam JSON penuh (rujukan skema + bahan ujian import)
 - `README.md` — nota asal artifact
 - `PANDUAN.md` — fail ini
+
+## Kemas kini 19 Dis 2026 — cerita Misi Pluto terbina dalam app
+
+- `index.html` kini bawa cerita **Misi Pluto: Aurora Kristal Hitam** (41 halaman, 6 bab) sebagai `GB.MISI_PLUTO`.
+- Buka `index.html` → jika tiada cerita tersimpan, studio terus buka Misi Pluto sebagai contoh (`Cerita contoh` → `Ini contoh`).
+- Butang lain: **Cerita saya → Buka Misi Pluto** (muat semula sebagai contoh); **Buka contoh** masih memuatkan *Rumah Api Tanjung Sepi*.
+- Fail JSON sumber: `F:\HERMES\attachments\misi-pluto-aurora-kristal-hitam-v3-6bab.json` (boleh diimport berasingan).
