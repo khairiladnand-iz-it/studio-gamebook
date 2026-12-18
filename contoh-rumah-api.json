@@ -1,0 +1,587 @@
+{
+ "meta": {
+  "title": "Rumah Api Tanjung Sepi",
+  "subtitle": "Cerita contoh Studio Gamebook",
+  "version": 1,
+  "pageSeed": 77,
+  "intro": "Lampu rumah api padam pada malam kapal Seri Bayu dijangka sampai. Seseorang mahu kapal itu pecah di karang. Waktu hingga subuh tidak panjang.",
+  "penulis": "Khairil Izwan",
+  "studio": {
+   "gaya": "Bahasa Melayu baku. Pembaca dipanggil \"engkau\". Dahulukan dialog, keputusan dan akibat. Perihalan suasana paling banyak dua ayat pada setiap halaman."
+  }
+ },
+ "characters": {
+  "mala": {
+   "name": "Mala binti Saad",
+   "role": "Penjaga rumah api",
+   "start": "p01",
+   "stats": {
+    "skill": 9,
+    "stamina": 16,
+    "luck": 9,
+    "waktu": 6
+   },
+   "color": "#8e2b1d",
+   "blurb": "Mengambil alih tugas ayahnya tiga bulan lalu. Kenal setiap anak tangga menara, tetapi belum dikenali orang kuala."
+  }
+ },
+ "stats": {
+  "waktu": {
+   "label": "Waktu sebelum subuh",
+   "max": 6
+  }
+ },
+ "items": {
+  "minyak": {
+   "label": "Tin minyak",
+   "desc": "Cukup untuk menyalakan lampu sekali."
+  },
+  "tali": {
+   "label": "Gulungan tali",
+   "desc": "Lima belas depa, masih kuat."
+  }
+ },
+ "globalFlags": {},
+ "nodes": {
+  "p01": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Lampu Padam",
+   "scene": {
+    "bg": "menara",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Engkau terjaga kerana bilikmu gelap. Selama tiga bulan, cahaya lampu besar melintas di tingkap setiap dua belas saat. Malam ini tiada.\n\nDi atas meja ada telegram petang tadi. Kapal Seri Bayu, empat puluh tiga penumpang, melalui Tanjung Sepi sebelum subuh. Tanpa lampu, nakhodanya tidak akan nampak karang.\n\n“Lampu itu tidak pernah mati sendiri,” kata ayahmu dahulu. “Kalau ia mati, cari orangnya dahulu, kemudian cari sebabnya.”\n\nDari tingkap, engkau nampak tiga perkara. Pintu stor minyak ternganga. Pintu menara tertutup rapat, sedangkan engkau sendiri yang membiarkannya terbuka. Di hujung jeti pula ada cahaya kecil yang bergerak.",
+   "bab": {
+    "judul": "Bab Pertama",
+    "nama": "Sebelum Subuh",
+    "puisi": "Pasang pelita di hujung tanjung,\nAnak nelayan pulang ke kuala;\nJika amanah engkau junjung,\nJangan dilepas sebelum nyala."
+   },
+   "checkpoint": true,
+   "choices": [
+    {
+     "label": "Periksa stor minyak",
+     "to": "p02"
+    },
+    {
+     "label": "Terus ke pintu menara",
+     "to": "p03"
+    },
+    {
+     "label": "Ikut cahaya di hujung jeti",
+     "to": "p04"
+    }
+   ]
+  },
+  "p02": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Stor Minyak",
+   "scene": {
+    "bg": "stor",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Mangga stor dipotong bersih. Semua tong ditebuk di bahagian bawah, dan minyak sudah meresap ke dalam pasir.\n\nHanya satu tin kecil terselamat di belakang guni. Ayahmu selalu menyorokkan satu di situ, dan engkau pernah mentertawakannya. Engkau mengambil tin itu.\n\nDi ambang pintu ada dua kesan tapak kaki. Satu berkasut but, menghala ke jeti. Satu lagi berkaki ayam dan kecil, menghala ke menara.",
+   "effects": [
+    "item+minyak",
+    "waktu-1"
+   ],
+   "choices": [
+    {
+     "label": "Ambil juga gulungan tali, kemudian ke menara",
+     "to": "p03",
+     "if": [
+      "!item:tali"
+     ],
+     "do": [
+      "item+tali"
+     ]
+    },
+    {
+     "label": "Ikut tapak but ke jeti",
+     "to": "p04",
+     "if": [
+      "!flag:tanglung_padam"
+     ]
+    },
+    {
+     "label": "Ikut tapak kecil ke menara",
+     "to": "p03"
+    }
+   ]
+  },
+  "p03": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Pintu Menara",
+   "scene": {
+    "bg": "menara",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Menara itu hanya ada satu pintu, dan satu tingkap kecil di tingkat dua.",
+   "alt": [
+    {
+     "if": [
+      "!flag:pintu_buka"
+     ],
+     "text": "Pintu diselak dari dalam. Engkau melekapkan telinga dan mendengar orang bernafas di sebaliknya. Orang itu menahan nafas apabila engkau berhenti bergerak."
+    },
+    {
+     "if": [
+      "flag:pintu_buka"
+     ],
+     "text": "Pintu sudah terbuka. Tangga berpusing naik ke bilik lampu."
+    }
+   ],
+   "choices": [
+    {
+     "label": "Naik ke bilik lampu",
+     "to": "p05",
+     "if": [
+      "flag:pintu_buka"
+     ]
+    },
+    {
+     "label": "Rempuh pintu dengan bahu",
+     "test": "skill",
+     "pass": "p05",
+     "fail": "p06",
+     "if": [
+      "!flag:pintu_buka"
+     ]
+    },
+    {
+     "label": "Panjat ke tingkap dengan tali",
+     "to": "p05",
+     "if": [
+      "!flag:pintu_buka",
+      "item:tali"
+     ]
+    },
+    {
+     "label": "Ketuk, dan bercakap dengan orang di dalam",
+     "to": "p07",
+     "if": [
+      "!flag:pintu_buka"
+     ]
+    }
+   ]
+  },
+  "p04": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Cahaya di Jeti",
+   "scene": {
+    "bg": "jeti",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Engkau merangkak di bawah lantai jeti, di antara tiang. Di atas kepalamu, dua orang lelaki sedang mengikat tanglung besar pada galah.\n\n“Tinggi lagi,” kata seorang. “Nakhoda mesti sangka ini rumah api.”\n\n“Kalau dia belok ke sini, dia kena karang.”\n\n“Itulah kerjanya. Esok pagi kita kutip barang yang hanyut.”\n\nSekarang engkau tahu sebabnya. Engkau belum tahu siapa yang mengupah mereka.",
+   "effects": [
+    "set:tahu_rancangan",
+    "waktu-1"
+   ],
+   "choices": [
+    {
+     "label": "Rapat lagi untuk mendengar nama ketua mereka",
+     "test": "luck",
+     "pass": "p08",
+     "fail": "p09",
+     "if": [
+      "!flag:tanglung_padam"
+     ]
+    },
+    {
+     "label": "Naik dan jatuhkan tanglung itu sekarang",
+     "to": "p09",
+     "if": [
+      "!flag:tanglung_padam"
+     ]
+    },
+    {
+     "label": "Undur senyap-senyap ke menara",
+     "to": "p03"
+    }
+   ]
+  },
+  "p05": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Bilik Lampu",
+   "scene": {
+    "bg": "lampu",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Lampu itu tidak rosak. Tangkinya dikosongkan, dan sumbunya dicabut lalu diletakkan elok di atas lantai. Orang yang membuatnya tidak sampai hati memecahkan kaca.\n\nEngkau memasang semula sumbu. Jauh di laut, satu titik cahaya merah sedang bergerak. Seri Bayu.",
+   "alt": [
+    {
+     "if": [
+      "flag:deris_tolong"
+     ],
+     "text": "Deris memegang tangga supaya tidak bergoyang. “Cepat, Kak Mala,” bisiknya."
+    },
+    {
+     "if": [
+      "!item:minyak"
+     ],
+     "text": "Tetapi tangki masih kosong, dan engkau naik dengan tangan kosong."
+    }
+   ],
+   "effects": [
+    "set:pintu_buka"
+   ],
+   "choices": [
+    {
+     "label": "Isi tangki dan nyalakan lampu",
+     "to": "p10",
+     "if": [
+      "item:minyak",
+      "stat:waktu>=1"
+     ],
+     "do": [
+      "item-minyak"
+     ]
+    },
+    {
+     "label": "Turun semula mencari minyak di stor",
+     "to": "p02",
+     "if": [
+      "!item:minyak",
+      "stat:waktu>=1"
+     ]
+    },
+    {
+     "label": "Lihat ke timur. Langit sudah cerah",
+     "to": "p12",
+     "if": [
+      "stat:waktu<1"
+     ]
+    }
+   ]
+  },
+  "p06": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Bahu Lawan Kayu Cengal",
+   "scene": {
+    "bg": "menara",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Pintu itu kayu cengal. Bahumu bukan.\n\nEngkau terduduk di atas pasir dengan lengan yang kebas. Dari dalam, satu suara terlepas sebelum sempat ditahan.\n\n“Kak Mala? Kakak cedera?”\n\nSuara itu suara budak, dan dia tahu namamu. Selak pintu pula sudah retak.",
+   "effects": [
+    "stamina-3",
+    "waktu-1"
+   ],
+   "choices": [
+    {
+     "label": "Rempuh sekali lagi sebelum selak dibaiki",
+     "to": "p05"
+    },
+    {
+     "label": "Jawab suara itu",
+     "to": "p07"
+    }
+   ]
+  },
+  "p07": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Suara di Sebalik Pintu",
+   "scene": {
+    "bg": "menara",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala",
+     "deris"
+    ]
+   },
+   "text": "“Deris?” tanyamu. Anak tukang perahu, dua belas tahun. Dia yang menghantar ikan kepadamu setiap Jumaat.\n\n“Saya tidak boleh buka. Mereka kata kalau saya jaga pintu sampai subuh, hutang ayah selesai.”\n\n“Mereka beritahu engkau apa yang akan jadi pada kapal itu?”\n\nDia diam.",
+   "effects": [
+    "waktu-1"
+   ],
+   "choices": [
+    {
+     "label": "Ceritakan tentang tanglung palsu dan empat puluh tiga penumpang",
+     "to": "p05",
+     "if": [
+      "flag:tahu_rancangan"
+     ],
+     "do": [
+      "set:deris_tolong"
+     ]
+    },
+    {
+     "label": "Janji akan menanggung hutang ayahnya",
+     "to": "p05",
+     "do": [
+      "set:deris_tolong",
+      "set:janji_hutang"
+     ]
+    },
+    {
+     "label": "Ugut akan melaporkannya kepada polis",
+     "test": "luck",
+     "pass": "p05",
+     "fail": "p06"
+    }
+   ]
+  },
+  "p08": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Nama yang Engkau Kenal",
+   "scene": {
+    "bg": "jeti",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "“Upahnya bila?” tanya yang muda.\n\n“Penghulu Jamil bayar selepas barang dijual.”\n\nEngkau menekup mulut. Penghulu Jamil yang membaca doa di kubur ayahmu. Dia juga yang menandatangani surat pelantikanmu, sambil berkata kerja ini terlalu berat untuk seorang perempuan.\n\nSekarang engkau tahu mengapa dia tetap memberikannya kepadamu. Dia perlukan seseorang untuk dipersalahkan.",
+   "effects": [
+    "set:tahu_jamil",
+    "waktu-1"
+   ],
+   "choices": [
+    {
+     "label": "Jatuhkan tanglung itu",
+     "to": "p09"
+    },
+    {
+     "label": "Biarkan mereka. Lampu menara lebih penting",
+     "to": "p03"
+    }
+   ]
+  },
+  "p09": {
+   "type": "combat",
+   "char": "mala",
+   "title": "Di Atas Jeti",
+   "scene": {
+    "bg": "jeti",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Papan jeti berderit di bawah kakimu. Yang muda terus lari ke darat. Yang berkasut but tidak.\n\n“Budak rumah api,” katanya, lalu mencabut galah dari ikatannya. “Balik tidur. Esok engkau masih boleh kata engkau tidak tahu apa-apa.”\n\n“Esok ada empat puluh tiga orang yang tidak boleh berkata apa-apa,” jawabmu.",
+   "enemy": {
+    "name": "Lelaki Berkasut But",
+    "skill": 8,
+    "stamina": 11
+   },
+   "mods": [
+    {
+     "skill": 1,
+     "label": "Tali untuk menjerat kakinya",
+     "if": [
+      "item:tali"
+     ]
+    }
+   ],
+   "win": "p11",
+   "lose": "p12",
+   "winEffects": [
+    "set:tanglung_padam"
+   ]
+  },
+  "p10": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Dua Belas Saat",
+   "scene": {
+    "bg": "lampu",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Api menangkap sumbu. Engkau memusing engkol, dan cahaya itu keluar ke laut: satu, dua, hingga dua belas, kemudian sekali lagi.\n\nTitik merah Seri Bayu berhenti. Kemudian ia membelok ke kanan, menjauhi karang.",
+   "alt": [
+    {
+     "if": [
+      "!flag:tanglung_padam"
+     ],
+     "text": "Di jeti, tanglung palsu itu diturunkan dengan tergesa-gesa."
+    },
+    {
+     "if": [
+      "flag:tahu_jamil"
+     ],
+     "text": "Di bawah, di tangga surau, seorang lelaki berkain pelikat sedang memandang ke arah lampumu. Engkau kenal cara dia berdiri."
+    }
+   ],
+   "checkpoint": true,
+   "choices": [
+    {
+     "label": "Kekal di sisi lampu hingga pagi",
+     "to": "p13"
+    },
+    {
+     "label": "Turun dan menghadap Penghulu Jamil",
+     "to": "p14",
+     "if": [
+      "flag:tahu_jamil"
+     ]
+    }
+   ]
+  },
+  "p11": {
+   "type": "naratif",
+   "char": "mala",
+   "title": "Tanglung Jatuh",
+   "scene": {
+    "bg": "jeti",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Dia terjatuh ke dalam air, dan tanglung itu menyusul. Kuala menjadi gelap semula.\n\nGelap lebih baik daripada cahaya palsu, tetapi belum cukup baik. Seri Bayu masih datang, dan nakhodanya masih tidak nampak karang.",
+   "effects": [
+    "waktu-1"
+   ],
+   "choices": [
+    {
+     "label": "Berlari ke menara",
+     "to": "p03"
+    }
+   ]
+  },
+  "p12": {
+   "type": "penamat",
+   "char": "mala",
+   "title": "Pagi di Karang",
+   "scene": {
+    "bg": "karang",
+    "time": "pagi",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Bunyinya sampai dahulu, sebelum cahaya: kayu yang panjang patah di atas batu.\n\nMenjelang tengah hari, orang kuala mengutip peti dan kain dari pantai. Penghulu Jamil membaca nama penumpang dengan suara yang tersekat-sekat. Kemudian dia membaca namamu, sebagai penjaga yang tertidur.\n\nTiada sesiapa yang bertanya tentang mangga yang dipotong.",
+   "ending": {
+    "title": "Pagi di Karang",
+    "kind": "buruk"
+   }
+  },
+  "p13": {
+   "type": "penamat",
+   "char": "mala",
+   "title": "Lampu Tanjung Sepi",
+   "scene": {
+    "bg": "lampu",
+    "time": "pagi",
+    "props": [],
+    "chars": [
+     "mala"
+    ]
+   },
+   "text": "Seri Bayu membunyikan wisel dua kali ketika melintasi tanjung. Empat puluh tiga orang di atasnya tidak akan tahu apa yang hampir berlaku.\n\nEngkau menulis dalam buku log: lampu padam, lampu dinyalakan semula. Engkau berhenti sebelum menulis sebabnya. Orang yang mengupah mereka masih di kuala, dan malam esok lampu ini perlu dijaga lagi.",
+   "alt": [
+    {
+     "if": [
+      "flag:janji_hutang"
+     ],
+     "text": "Pada hari Jumaat, Deris datang membawa ikan. Engkau membawa separuh gajimu ke rumah ayahnya."
+    }
+   ],
+   "ending": {
+    "title": "Lampu Tanjung Sepi",
+    "kind": "baik"
+   }
+  },
+  "p14": {
+   "type": "pilihan",
+   "char": "mala",
+   "title": "Di Tangga Surau",
+   "scene": {
+    "bg": "surau",
+    "time": "malam",
+    "props": [],
+    "chars": [
+     "mala",
+     "jamil"
+    ]
+   },
+   "text": "“Engkau patut tidur, Mala,” kata Penghulu Jamil.\n\n“Tuan penghulu pun.”\n\nDia memandang lampu di belakangmu. “Kampung ini tiada ikan dua musim. Peti dari sebuah kapal boleh memberi makan semua orang selama setahun. Engkau mahu aku pilih orang yang tidak aku kenal?”\n\n“Saya mahu tuan jawab soalan itu di hadapan mereka,” katamu. Di kuala, perahu pandu Seri Bayu sudah merapat untuk mengucapkan terima kasih.",
+   "choices": [
+    {
+     "label": "Bawa dia menghadap orang kapal",
+     "to": "p15"
+    },
+    {
+     "label": "Beri dia peluang meletak jawatan sebelum pagi",
+     "to": "p16"
+    }
+   ]
+  },
+  "p15": {
+   "type": "penamat",
+   "char": "mala",
+   "title": "Nama dalam Buku Log",
+   "scene": {
+    "bg": "jeti",
+    "time": "pagi",
+    "props": [],
+    "chars": [
+     "mala",
+     "jamil"
+    ]
+   },
+   "text": "Nakhoda Seri Bayu mendengar hingga habis, kemudian menanggalkan topinya kepadamu, bukan kepada penghulu.\n\nPenghulu Jamil dibawa ke kota dengan perahu yang sama. Minggu berikutnya, syarikat kapal menghantar beras untuk seluruh kuala, sesuatu yang tidak pernah terfikir untuk dimintanya.\n\nDalam buku log, engkau menulis semuanya: siapa, bila, dan mengapa. Di bawahnya engkau menulis namamu sendiri.",
+   "ending": {
+    "title": "Nama dalam Buku Log",
+    "kind": "sebenar"
+   }
+  },
+  "p16": {
+   "type": "penamat",
+   "char": "mala",
+   "title": "Janji Sebelum Pagi",
+   "scene": {
+    "bg": "surau",
+    "time": "pagi",
+    "props": [],
+    "chars": [
+     "mala",
+     "jamil"
+    ]
+   },
+   "text": "Pada waktu pagi, surat peletakan jawatannya sudah ada di pintu surau. Orang kampung menangis melepaskannya. Mereka memberinya bekal nasi.\n\nHanya engkau dan Deris yang tahu. Setiap kali ada tanglung bergerak di jeti, engkau masih bangun dan mengira sampai dua belas.",
+   "ending": {
+    "title": "Janji Sebelum Pagi",
+    "kind": "pahit"
+   }
+  }
+ }
+}
