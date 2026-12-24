@@ -49,3 +49,10 @@ Aliran kerja yang dicadangkan:
 - Buka `index.html` → jika tiada cerita tersimpan, studio terus buka Misi Pluto sebagai contoh (`Cerita contoh` → `Ini contoh`).
 - Butang lain: **Cerita saya → Buka Misi Pluto** (muat semula sebagai contoh); **Buka contoh** masih memuatkan *Rumah Api Tanjung Sepi*.
 - Fail JSON sumber: `F:\HERMES\attachments\misi-pluto-aurora-kristal-hitam-v3-6bab.json` (boleh diimport berasingan).
+
+## Kemas kini 24 Dis 2026: rupa kaca dan peta bercahaya
+
+- `index.html` diganti dengan Studio Gamebook versi terbaharu: rupa kaca gelap dengan aksen oren, dok terapung, peta yang "mekar" dan berdenyut, serta tema baharu (Kaca malam, Neon data, Oren pekat, Kaca siang) dalam butang **Aa**.
+- Misi Pluto kekal sebagai cerita contoh lalai. **Cerita saya → Buka Rumah Api Tanjung Sepi** membuka contoh lama.
+- Cerita yang sudah tersimpan dalam pelayar tidak terjejas: simpanan masih IndexedDB `gb-studio`.
+- Sumber studio ada dalam repo peribadi `mahkota-di-hujung-takdir`, branch `studio-gamebook`, folder `studio/`. Fail ini dibina dengan `node studio/build.mjs` (pilihan `contoh: "misi-pluto"`).

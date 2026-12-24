@@ -8,7 +8,7 @@ eksport JSON, HTML atau pakej GitHub Pages.
 
 ## Fail
 
-- `index.html` — aplikasi penuh dalam satu fail (~791 KB): `<style>` + `<div id="app">` + `GB.BUNDLE` (CSS pemain + enjin) + enjin studio. Ada cerita contoh "Rumah Api Tanjung Sepi" terbina dalam bundle.
+- `index.html` — aplikasi penuh dalam satu fail (~980 KB, versi 24 Dis 2026 dengan rupa kaca): `<style>` + `<div id="app">` + `GB.BUNDLE` (CSS pemain + enjin) + enjin studio. Cerita contoh lalai ialah "Misi Pluto: Aurora Kristal Hitam"; "Rumah Api Tanjung Sepi" juga terbina.
 - Buka terus `index.html` dalam pelayar; tiada pemasangan diperlukan.
 
 ## Nota
